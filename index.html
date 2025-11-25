@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pesquisa Pronta</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f4f8;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #0066cc;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+    }
+    main {
+      max-width: 800px;
+      margin: 20px auto;
+      padding: 20px;
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #0066cc;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+    button {
+      margin-top: 20px;
+      padding: 15px 20px;
+      background-color: #0066cc;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: #004999;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Pedido de Pesquisa Personalizada</h1>
+    <p>Preencha o formulário abaixo para receber sua pesquisa pronta</p>
+  </header>
+  <main>
+    <form id="formulario" action="https://formspree.io/f/mayvkwjq" method="POST">
+      <h2>Informações básicas</h2>
+      <label>Nome completo:</label>
+      <input type="text" name="nome" placeholder="Seu nome completo" required>
+
+      <label>E-mail para entrega:</label>
+      <input type="email" name="email" placeholder="Seu e-mail" required>
+
+      <label>Série/Ano escolar:</label>
+      <input type="text" name="serie" placeholder="Ex: 9º ano" required>
+
+      <label>Matéria:</label>
+      <input type="text" name="materia" placeholder="Ex: História" required>
+
+      <h2>Detalhes da pesquisa</h2>
+      <label>Tema da pesquisa:</label>
+      <textarea name="tema" placeholder="Descreva o tema" required></textarea>
+
+      <label>Número de páginas desejado:</label>
+      <input type="number" name="paginas" placeholder="Ex: 5" required>
+
+      <label>Data limite para entrega:</label>
+      <input type="date" name="data" required>
+
+      <label>Nível da pesquisa:</label>
+      <select name="nivel" required>
+        <option value="basica">Básica</option>
+        <option value="intermediaria">Intermediária</option>
+        <option value="completa">Completa</option>
+      </select>
+
+      <h2>Requisitos adicionais</h2>
+      <label>Deseja imagens na pesquisa?</label>
+      <select name="imagens" required>
+        <option value="sim">Sim</option>
+        <option value="nao">Não</option>
+      </select>
+
+      <label>Incluir fontes citadas?</label>
+      <select name="fontes" required>
+        <option value="sim">Sim</option>
+        <option value="nao">Não</option>
+      </select>
+
+      <label>Capa, sumário e formatação escolar?</label>
+      <select name="formatacao" required>
+        <option value="sim">Sim</option>
+        <option value="nao">Não</option>
+      </select>
+
+      <label>Padrão exigido pela escola:</label>
+      <textarea name="padrao" placeholder="Descreva se houver"></textarea>
+
+      <h2>Personalização</h2>
+      <label>Estilo de escrita:</label>
+      <select name="estilo" required>
+        <option value="simples">Simples</option>
+        <option value="formal">Formal</option>
+        <option value="detalhada">Detalhada</option>
+      </select>
+
+      <label>Incluir opinião pessoal?</label>
+      <select name="opiniao" required>
+        <option value="sim">Sim</option>
+        <option value="nao">Não</option>
+      </select>
+
+      <h2>Envio</h2>
+      <label>Formato do arquivo:</label>
+      <select name="recebimento" required>
+        <option value="word">Word</option>
+        <option value="pdf">PDF</option>
+        <option value="ambos">Ambos</option>
+      </select>
+
+      <label>Observações adicionais:</label>
+      <textarea name="observacoes" placeholder="Alguma observação"></textarea>
+
+      <label>
+        <input type="checkbox" name="termos" required> Concordo com os Termos de Política de Privacidade
+      </label>
+
+      <h2>Anti-Robô</h2>
+      <label>Quanto é 3 + 5?</label>
+      <input type="text" id="captcha" placeholder="Resposta correta" required>
+
+      <button type="submit">Enviar Pedido</button>
+    </form>
+  </main>
+
+  <script>
+    document.getElementById("formulario").addEventListener("submit", function(e) {
+      const resposta = document.getElementById("captcha").value.trim();
+      if(resposta !== "8") {
+        e.preventDefault();
+        alert("Resposta incorreta do anti-robô. Tente novamente!");
+      }
+    });
+  </script>
+</body>
+</html>
